@@ -165,6 +165,7 @@ jq '.items | length'
 jq '.items[] | select(.labels.lat!=null) | .id'
 jq '.items[] | select(.labels.lat==null) | .id'
 jq '.items[0:100]
+jq '.[] | select(.tags | any(. == "value"))'
 
 ## JQ: sort
 jq '.items[] | sort_by(.date)'
@@ -175,6 +176,7 @@ jq '[ .items[] | {id: .id, date: .date} ]' file.json  # [dict]
 
 ## JQ: formatted output
 kubectl get --raw "/api/v1/nodes/tst-gpu109-f100/proxy/stats/summary" | jq '.pods[] | (.podRef.name) + ": " + (."ephemeral-storage".usedBytes | tostring)'
+jq -r '.result[] | .segment + "\t" + .type + "\t" + .version' | column -t
 
 ## JQ: AWS
 aws ec2 describe-instances | ./jq '.Reservations[].Instances[] | "\(.NetworkInterfaces[].PrivateIpAddress) \(.State.Name)"'
@@ -186,6 +188,7 @@ aws ec2 describe-instances --filters Name=subnet-id,Values=subnet-1623465f | jq 
 ## IP
 ip route get <ip>
 ip rule list
+ip neighbour show
 
 ## xfs
 xfs_admin -l /dev/sdb1
