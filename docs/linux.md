@@ -77,16 +77,27 @@ lvcreate -T -V 200G storage/thin -n test
 lvreduce -L30G /dev/vg0/root
 
 ## ssh
+
 # key generation
+
+```bash
 ssh-keygen -t rsa -b 4096 -C "comment" -f <output-name>
 ssh-keygen -t ed25519 -C "comment" -f <output-name>
+ssh-keygen -t mldsa44-ed25519 -C "comment" -f <output-name>  # openssh 10+
+```
 
 # key info
+
+```bash
 ssh-keygen -l -f <file>
+```
 
 # compare priv and pub keys
+
+```bash
 ssh-keygen -l -f <private-key>
 ssh-keygen -l -f <public-key>
+```
 
 # check key in ssh-agent
 ssh-add -L
